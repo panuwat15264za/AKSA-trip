@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trip Voice Room</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Popup กรอกชื่อ -->
+    <div id="namePopup" class="popup">
+        <div class="popup-card">
+            <h2>เข้าร่วมทริป 🚗</h2>
+            <p>กรอกชื่อก่อนเข้าห้องสนทนา</p>
+            <input id="usernameInput" type="text" placeholder="ใส่ชื่อของคุณ" maxlength="20" />
+            <button id="joinBtn">ยืนยันและเข้าร่วมห้อง</button>
+        </div>
+    </div>
+
+    <!-- หน้าแอป -->
+    <main id="app" class="app hidden">
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1>Trip Voice Room</h1>
+                <p id="welcomeText">กำลังเชื่อมต่อ...</p>
+            </div>
+            <div class="room-badge">
+                ห้อง: <span id="roomNameText">roadtrip</span>
+            </div>
+        </header>
+
+        <section class="panel status-panel">
+            <div class="status-row">
+                <span id="statusDot" class="dot"></span>
+                <span id="statusText">ยังไม่พร้อม</span>
+            </div>
+            <p class="subtext">กดปุ่มเพื่อสลับ เปิดไมค์ / ปิดไมค์</p>
+        </section>
+
+        <section class="mic-section">
+            <button id="micBtn" class="mic-btn" disabled>
+                <span class="mic-main">เปิดไมค์</span>
+                <span class="mic-sub">Mic Off</span>
+            </button>
+        </section>
+
+        <section class="panel users-panel">
+            <div class="users-header">
+                <h3>ผู้เข้าร่วมในห้อง</h3>
+                <span id="userCount">0 คน</span>
+            </div>
+            <div id="usersList" class="users-list"></div>
+        </section>
+
+        <section class="panel log-panel">
+            <h3>สถานะล่าสุด</h3>
+            <div id="activityLog" class="activity-log"></div>
+        </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
